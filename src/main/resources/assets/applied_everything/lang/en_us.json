@@ -1,0 +1,13 @@
+{
+  "itemGroup.applied_everything": "Applied Everything Tab",
+  "block.applied_everything.example_block": "Example Block",
+  "item.applied_everything.example_item": "Example Item",
+
+  "applied_everything.configuration.title": "Applied Everything Configs",
+  "applied_everything.configuration.section.applied_everything.common.toml": "Applied Everything Configs",
+  "applied_everything.configuration.section.applied_everything.common.toml.title": "Applied Everything Configs",
+  "applied_everything.configuration.items": "Item List",
+  "applied_everything.configuration.logDirtBlock": "Log Dirt Block",
+  "applied_everything.configuration.magicNumberIntroduction": "Magic Number Text",
+  "applied_everything.configuration.magicNumber": "Magic Number"
+}
