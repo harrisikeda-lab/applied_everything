@@ -1,4 +1,4 @@
-package com.hearl95;
+package com.hearl95.appliedeverything;
 
 import java.util.List;
 import java.util.Set;

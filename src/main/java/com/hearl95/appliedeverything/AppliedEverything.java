@@ -1,4 +1,4 @@
-package com.hearl95;
+package com.hearl95.appliedeverything;
 
 import org.slf4j.Logger;
 
@@ -32,8 +32,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
-@Mod(applied_everything.MODID)
-public class applied_everything {
+@Mod(AppliedEverything.MODID)
+public class AppliedEverything {
     // Define mod id in a common place for everything to reference
     public static final String MODID = "applied_everything";
     // Directly reference a slf4j logger
@@ -65,7 +65,9 @@ public class applied_everything {
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
-    public applied_everything(IEventBus modEventBus, ModContainer modContainer) {
+    public AppliedEverything(IEventBus modEventBus, ModContainer modContainer) {
+        ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
@@ -77,7 +79,7 @@ public class applied_everything {
         CREATIVE_MODE_TABS.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (applied_everything) to respond directly to events.
+        // Note that this is necessary if and only if we want *this* class (AppliedEverything) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 

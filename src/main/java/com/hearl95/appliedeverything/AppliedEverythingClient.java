@@ -1,4 +1,4 @@
-package com.hearl95;
+package com.hearl95.appliedeverything;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -11,11 +11,11 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
-@Mod(value = applied_everything.MODID, dist = Dist.CLIENT)
+@Mod(value = AppliedEverything.MODID, dist = Dist.CLIENT)
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-@EventBusSubscriber(modid = applied_everything.MODID, value = Dist.CLIENT)
-public class applied_everythingClient {
-    public applied_everythingClient(ModContainer container) {
+@EventBusSubscriber(modid = AppliedEverything.MODID, value = Dist.CLIENT)
+public class AppliedEverythingClient {
+    public AppliedEverythingClient(ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
@@ -25,7 +25,7 @@ public class applied_everythingClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         // Some client setup code
-        applied_everything.LOGGER.info("HELLO FROM CLIENT SETUP");
-        applied_everything.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        AppliedEverything.LOGGER.info("HELLO FROM CLIENT SETUP");
+        AppliedEverything.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
     }
 }
