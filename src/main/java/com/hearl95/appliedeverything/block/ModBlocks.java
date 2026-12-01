@@ -1,4 +1,4 @@
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.block;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
