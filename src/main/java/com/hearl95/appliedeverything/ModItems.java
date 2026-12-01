@@ -1,4 +1,5 @@
-package com.hearl95.appliedeverything.item;
+package com.hearl95.appliedeverything;
+
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
