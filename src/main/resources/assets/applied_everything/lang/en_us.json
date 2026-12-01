@@ -3,6 +3,12 @@
   "block.applied_everything.example_block": "Example Block",
   "item.applied_everything.example_item": "Example Item",
 
+
+  "item.applied_everything.filter_1": "Filter 1",
+  "item.applied_everything.filter_2": "Filter 2",
+  "item.applied_everything.filter_3": "Filter 3",
+
+    
   "applied_everything.configuration.title": "applied_everything Configs",
   "applied_everything.configuration.section.applied_everything.common.toml": "applied_everything Configs",
   "applied_everything.configuration.section.applied_everything.common.toml.title": "applied_everything Configs",

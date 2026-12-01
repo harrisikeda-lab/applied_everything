@@ -12,8 +12,8 @@ public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("applied_everything");
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("applied_everything");
 
-    public static final DeferredBlock<Block> EXAMPLE_BLOCK = BLOCKS.registerSimpleBlock("example_block", BlockBehaviour.Properties.of());
-    public static final DeferredItem<BlockItem> EXAMPLE_BLOCK_ITEM = ITEMS.registerSimpleBlockItem("example_block", EXAMPLE_BLOCK);
+    public static final DeferredBlock<Block> creative_core_aloy_block = BLOCKS.registerSimpleBlock("creative_core_alloy_block", BlockBehaviour.Properties.of());
+    public static final DeferredItem<BlockItem> creative_core_alloy_block_item = ITEMS.registerSimpleBlockItem("creative_core_alloy_block", creative_core_aloy_block);
 
     private ModBlocks() {
     }
