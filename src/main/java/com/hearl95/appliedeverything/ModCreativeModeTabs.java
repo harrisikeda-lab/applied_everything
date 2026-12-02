@@ -21,17 +21,29 @@ public class ModCreativeModeTabs {
             CREATIVE_MODE_TAB.register(
                     "applied_everything_tab",
                     () -> CreativeModeTab.builder()
-                            .icon(() -> new ItemStack(ModItems.filter_3.get()))
+                            .icon(() -> new ItemStack(ModItems.creative_core.get()))
                             .title(Component.translatable(
                                     "creativetab.appliedeverything"
                             ))
                             .displayItems((parameters, output) -> {
+                              //items
+                                output.accept(ModItems.creative_core.get());
+                                output.accept(ModItems.filter_0.get());
                                 output.accept(ModItems.filter_1.get());
                                 output.accept(ModItems.filter_2.get());
                                 output.accept(ModItems.filter_3.get());
-                                
+                                output.accept(ModItems.filter_4.get());
+                                output.accept(ModItems.filter_5.get());
+                                output.accept(ModItems.filter_6.get());
+                                output.accept(ModItems.filter_7.get());
+                                output.accept(ModItems.filter_8.get());
+                                output.accept(ModItems.filter_9.get());                                
                                 //blocks
-                                output.accept(ModBlocks.creative_core_alloy_block_item.get());
+                                output.accept(ModBlocks.creative_core_block_item.get());
+
+                                //tools
+                                output.accept(ModItems.excalibur.get());
+
                             }).build());
 
     public static void register(IEventBus eventbus) {

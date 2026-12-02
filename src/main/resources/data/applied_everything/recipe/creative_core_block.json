@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "applied_everything:creative_core"
+    }
+  },
+  "result": {
+    "id": "applied_everything:creative_core_block",
+    "count": 1
+  }
+}

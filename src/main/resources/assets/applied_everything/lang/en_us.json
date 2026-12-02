@@ -1,9 +1,19 @@
 {
   "itemGroup.applied_everything": "applied_everything Tab",
   "creativetab.appliedeverything": "Applied Everything",
-  "item.applied_everything.example_item": "Example Item",
-  "itemGroup.creativetab.appliedeverything": "Applied Everything Tab",
+  "itemGroup.creativetab.appliedeverything": "Applied Everything",
+  "item.applied_everything.filter_0": "Filter 0",
   "item.applied_everything.filter_1": "Filter 1",
   "item.applied_everything.filter_2": "Filter 2",
-  "item.applied_everything.filter_3": "Filter 3"
+  "item.applied_everything.filter_3": "Filter 3",
+  "item.applied_everything.filter_4": "Filter 4",
+  "item.applied_everything.filter_5": "Filter 5",
+  "item.applied_everything.filter_6": "Filter 6",
+  "item.applied_everything.filter_7": "Filter 7",
+  "item.applied_everything.filter_8": "Filter 8",
+  "item.applied_everything.filter_9": "Filter 9",
+  "block.applied_everything.creative_core_block": "Creative Core Block",
+  "item.applied_everything.creative_core": "Creative Core",
+  "item.applied_everything.excalibur": "Excalibur",
+  "tooltip.applied_everything.excalibur": "Thanks %s for being a supporter of this mod."
 }

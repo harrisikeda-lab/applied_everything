@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "applied_everything:creative_core_block"
+    }
+  ],
+  "result": {
+    "id": "applied_everything:creative_core",
+    "count": 9
+  }
+}
