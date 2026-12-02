@@ -29,6 +29,9 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.filter_1.get());
                                 output.accept(ModItems.filter_2.get());
                                 output.accept(ModItems.filter_3.get());
+                                
+                                //blocks
+                                output.accept(ModBlocks.creative_core_alloy_block_item.get());
                             }).build());
 
     public static void register(IEventBus eventbus) {

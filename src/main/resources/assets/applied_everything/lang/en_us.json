@@ -1,19 +1,9 @@
 {
   "itemGroup.applied_everything": "applied_everything Tab",
-  "block.applied_everything.example_block": "Example Block",
+  "creativetab.appliedeverything": "Applied Everything",
   "item.applied_everything.example_item": "Example Item",
-
-
+  "itemGroup.creativetab.appliedeverything": "Applied Everything Tab",
   "item.applied_everything.filter_1": "Filter 1",
   "item.applied_everything.filter_2": "Filter 2",
-  "item.applied_everything.filter_3": "Filter 3",
-
-    
-  "applied_everything.configuration.title": "applied_everything Configs",
-  "applied_everything.configuration.section.applied_everything.common.toml": "applied_everything Configs",
-  "applied_everything.configuration.section.applied_everything.common.toml.title": "applied_everything Configs",
-  "applied_everything.configuration.items": "Item List",
-  "applied_everything.configuration.logDirtBlock": "Log Dirt Block",
-  "applied_everything.configuration.magicNumberIntroduction": "Magic Number Text",
-  "applied_everything.configuration.magicNumber": "Magic Number"
+  "item.applied_everything.filter_3": "Filter 3"
 }
