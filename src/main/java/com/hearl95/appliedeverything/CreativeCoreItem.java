@@ -2,7 +2,6 @@
 package com.hearl95.appliedeverything;
 
 import java.util.List;
-
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -12,15 +11,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-
 import net.neoforged.neoforge.common.NeoForgeMod;
-
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 public class CreativeCoreItem extends Item implements ICurioItem {
 
-    // Unique ID for this item's flight modifier
     private static final ResourceLocation FLIGHT_MODIFIER_ID =
             ResourceLocation.fromNamespaceAndPath(
                     "applied_everything",

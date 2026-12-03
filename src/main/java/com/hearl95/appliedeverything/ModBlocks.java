@@ -1,3 +1,4 @@
+
 package com.hearl95.appliedeverything;
 
 import net.minecraft.world.item.BlockItem;
@@ -9,18 +10,28 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("applied_everything");
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("applied_everything");
 
-    // Configure properties here, then pass them into the register method
-    public static final DeferredBlock<Block> creative_core_block = BLOCKS.registerSimpleBlock(
-            "creative_core_block", 
-            BlockBehaviour.Properties.of()
-                    .strength(50.0F, 1200.0F)
-                    .requiresCorrectToolForDrops()
-    );
-    
-    public static final DeferredItem<BlockItem> creative_core_block_item = ITEMS.registerSimpleBlockItem("creative_core_block", creative_core_block);
+    public static final DeferredRegister.Blocks BLOCKS =
+            DeferredRegister.createBlocks("applied_everything");
+
+    public static final DeferredRegister.Items ITEMS =
+            DeferredRegister.createItems("applied_everything");
+
+    // Creative Core Block
+    public static final DeferredBlock<Block> creative_core_block =
+            BLOCKS.registerSimpleBlock(
+                    "creative_core_block",
+                    BlockBehaviour.Properties.of()
+                            .strength(50.0F, 1200.0F)
+                            .requiresCorrectToolForDrops()
+            );
+
+    // Creative Core Block Item
+    public static final DeferredItem<BlockItem> creative_core_block_item =
+            ITEMS.registerSimpleBlockItem(
+                    "creative_core_block",
+                    creative_core_block
+            );
 
     private ModBlocks() {
     }
