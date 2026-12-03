@@ -1,0 +1,11 @@
+
+{
+  "applied_everything_track": {
+    "sounds": [
+      {
+        "name": "applied_everything:music/applied_everything_track",
+        "stream": true
+      }
+    ]
+  }
+}

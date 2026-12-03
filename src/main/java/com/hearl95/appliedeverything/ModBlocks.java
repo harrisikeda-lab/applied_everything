@@ -33,6 +33,20 @@ public final class ModBlocks {
                     creative_core_block
             );
 
+    public static final DeferredBlock<Block> creative_ore =
+            BLOCKS.registerSimpleBlock(
+                    "creative_ore",
+                    BlockBehaviour.Properties.of()
+                            .strength(100.0F, 1200.0F)
+                            .requiresCorrectToolForDrops()
+            );
+
+    public static final DeferredItem<BlockItem> creative_ore_item =
+            ITEMS.registerSimpleBlockItem(
+                    "creative_ore",
+                    creative_ore
+            );
+
     private ModBlocks() {
     }
 

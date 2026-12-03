@@ -18,5 +18,7 @@
   "item.applied_everything.creative_apple": "Creative Apple",
   "tooltip.applied_everything.creative_core": "Thank you c355 for the art in this Mod.",
   "item.applied_everything.excalibur": "Excalibur",
-  "tooltip.applied_everything.excalibur": "Thanks %s for being a supporter of this mod."
+  "tooltip.applied_everything.excalibur": "Thanks %s for being a supporter of this mod.",
+  "item.applied_everything.applied_everything_music_disc": "?",
+  "jukebox_song.applied_everything.applied_everything_track": "?"
 }

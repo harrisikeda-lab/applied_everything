@@ -1,0 +1,11 @@
+
+{
+  "comparator_output": 13,
+  "description": {
+    "translate": "jukebox_song.applied_everything.applied_everything_track"
+  },
+  "length_in_seconds": 3602.0,
+  "sound_event": {
+    "sound_id": "applied_everything:applied_everything_track"
+  }
+}

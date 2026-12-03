@@ -19,6 +19,8 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.appliedeverything"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.creative_core.get());
+                        output.accept(ModBlocks.creative_ore_item.get());
+                        output.accept(ModBlocks.creative_core_block_item.get());
                         output.accept(ModItems.filter_0.get());
                         output.accept(ModItems.filter_1.get());
                         output.accept(ModItems.filter_2.get());
@@ -30,6 +32,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.filter_8.get());
                         output.accept(ModItems.filter_9.get());
                         output.accept(ModItems.excalibur.get());
+                        output.accept(ModItems.applied_everything_music_disc.get());
                     })
                     .build()
     );

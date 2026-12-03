@@ -19,5 +19,7 @@
   "item.applied_everything.creative_apple": "Edible Rocks",
   "tooltip.applied_everything.creative_core": "Makes you fly like a confused potato. Bönk responsibly.",
   "item.applied_everything.excalibur": "Stabby McSwordface",
-  "tooltip.applied_everything.excalibur": "The legendary pointy thing. Very stab. Much ouch. Wow."
+  "tooltip.applied_everything.excalibur": "The legendary pointy thing. Very stab. Much ouch. Wow.",
+   "item.applied_everything.applied_everything_music_disc": "?",
+  "jukebox_song.applied_everything.applied_everything_track": "?"
 }

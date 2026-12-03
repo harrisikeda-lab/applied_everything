@@ -31,6 +31,9 @@ public final class ModItems {
     public static final DeferredItem<Item> filter_8 = ITEMS.registerSimpleItem("filter_8");
     public static final DeferredItem<Item> filter_9 = ITEMS.registerSimpleItem("filter_9");
     public static final DeferredItem<Item> filter_0 = ITEMS.registerSimpleItem("filter_0");
+    public static final DeferredItem<Item> creative_ingot = ITEMS.registerSimpleItem("creative_ingot");
+    public static final DeferredItem<Item> creative_nugget = ITEMS.registerSimpleItem("creative_nugget");
+    public static final DeferredItem<Item> raw_creative_ore = ITEMS.registerSimpleItem("raw_creative_ore");
 
     // Weapons
     public static final DeferredItem<SwordItem> excalibur = ITEMS.register(
@@ -47,6 +50,7 @@ public final class ModItems {
                             .fireResistant()
             )
     );
+
     // Food
     public static final DeferredItem<Item> creative_apple = ITEMS.registerItem(
             "creative_apple",
@@ -62,14 +66,26 @@ public final class ModItems {
                                     1
                             ), 1.0F)
                             .effect(() -> new MobEffectInstance(
-                            MobEffects.HEALTH_BOOST,
-                            -1,
-                     255
-                             ), 1.0F)
-             
+                                    MobEffects.HEALTH_BOOST,
+                                    -1,
+                                    255
+                            ), 1.0F)
                             .build()
             )
     );
+
+    // Music Disc
+    public static final DeferredItem<Item> applied_everything_music_disc =
+            ITEMS.registerItem(
+                    "applied_everything_music_disc",
+                    properties -> new Item(
+                            properties
+                                    .stacksTo(1)
+                                    .jukeboxPlayable(
+                                            ModSounds.APPLIED_EVERYTHING_TRACK_KEY
+                                    )
+                    )
+            );
 
     private ModItems() {
     }
