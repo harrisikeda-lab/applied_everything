@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "applied_everything:item/creative_core_block_item"
-  }
+  "parent": "applied_everything:block/creative_core_block"
 }

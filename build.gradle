@@ -85,17 +85,23 @@ neoForge {
     }
 }
 
-// Configurations
+// =========================================================
+// CONFIGURATIONS
+// =========================================================
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 
-    // Separate configuration used ONLY to download the Create JAR.
-    // It is not attached to the mod's compile or runtime classpath.
+    // Separate configuration used ONLY to download Create.
     createJarDownload {
         canBeConsumed = false
         canBeResolved = true
     }
 }
+
+// =========================================================
+// DEPENDENCIES
+// =========================================================
 
 dependencies {
 
@@ -110,7 +116,15 @@ dependencies {
     }
 
     // =====================================================
-    // YOUR NORMAL MOD DEPENDENCIES
+    // CURIO API - LOCAL JAR
+    // =====================================================
+
+    implementation files(
+        "curios/curios-neoforge-9.6.0-1.21.1.jar"
+    )
+
+    // =====================================================
+    // OTHER MOD DEPENDENCIES
     // =====================================================
 
     // Example optional JEI dependency:
@@ -205,6 +219,5 @@ idea {
     module {
         downloadSources = true
         downloadJavadoc = true
-
     }
 }

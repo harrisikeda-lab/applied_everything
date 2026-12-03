@@ -1,5 +1,8 @@
 package com.hearl95.appliedeverything;
 
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
@@ -8,9 +11,16 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModItems {
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("applied_everything");
-    //Items
-    public static final DeferredItem<Item> creative_core = ITEMS.registerSimpleItem("creative_core");
+
+    public static final DeferredRegister.Items ITEMS =
+            DeferredRegister.createItems("applied_everything");
+
+    public static final DeferredItem<Item> creative_core = ITEMS.register(
+            "creative_core",
+            () -> new CreativeCoreItem(new Item.Properties())
+    );
+
+    // Items
     public static final DeferredItem<Item> filter_1 = ITEMS.registerSimpleItem("filter_1");
     public static final DeferredItem<Item> filter_2 = ITEMS.registerSimpleItem("filter_2");
     public static final DeferredItem<Item> filter_3 = ITEMS.registerSimpleItem("filter_3");
@@ -22,12 +32,45 @@ public final class ModItems {
     public static final DeferredItem<Item> filter_9 = ITEMS.registerSimpleItem("filter_9");
     public static final DeferredItem<Item> filter_0 = ITEMS.registerSimpleItem("filter_0");
 
-    //Weapons
-    public static final DeferredItem<SwordItem> excalibur = ITEMS.register("excalibur",
-            () -> new ExcaliburItem(ModTiers.excalibur, new Item.Properties()
-                    .attributes(SwordItem.createAttributes(ModTiers.excalibur, 5.0F, -2.4F))
-                    .rarity(Rarity.EPIC)
-                    .fireResistant()));
+    // Weapons
+    public static final DeferredItem<SwordItem> excalibur = ITEMS.register(
+            "excalibur",
+            () -> new ExcaliburItem(
+                    ModTiers.excalibur,
+                    new Item.Properties()
+                            .attributes(SwordItem.createAttributes(
+                                    ModTiers.excalibur,
+                                    5.0F,
+                                    -2.4F
+                            ))
+                            .rarity(Rarity.EPIC)
+                            .fireResistant()
+            )
+    );
+    // Food
+    public static final DeferredItem<Item> creative_apple = ITEMS.registerItem(
+            "creative_apple",
+            Item::new,
+            new Item.Properties().food(
+                    new FoodProperties.Builder()
+                            .nutrition(1000)
+                            .saturationModifier(1000.0F)
+                            .alwaysEdible()
+                            .effect(() -> new MobEffectInstance(
+                                    MobEffects.REGENERATION,
+                                    -1,
+                                    1
+                            ), 1.0F)
+                            .effect(() -> new MobEffectInstance(
+                            MobEffects.HEALTH_BOOST,
+                            -1,
+                     255
+                             ), 1.0F)
+             
+                            .build()
+            )
+    );
+
     private ModItems() {
     }
 
