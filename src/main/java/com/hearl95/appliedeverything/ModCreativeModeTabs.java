@@ -19,8 +19,11 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.appliedeverything"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.creative_core.get());
-                        output.accept(ModBlocks.creative_ore_item.get());
                         output.accept(ModBlocks.creative_core_block_item.get());
+                        output.accept(ModBlocks.creative_ore_item.get());
+                        output.accept(ModItems.raw_creative_ore.get());
+                        output.accept(ModItems.crushed_raw_creative_ore.get());
+                        output.accept(ModItems.creative_nugget.get());
                         output.accept(ModItems.filter_0.get());
                         output.accept(ModItems.filter_1.get());
                         output.accept(ModItems.filter_2.get());

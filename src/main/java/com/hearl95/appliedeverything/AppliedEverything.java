@@ -3,7 +3,6 @@ package com.hearl95.appliedeverything;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod(AppliedEverything.MODID)
@@ -16,7 +15,6 @@ public class AppliedEverything {
         ModItems.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
         ModSounds.register(modEventBus);
-
         modEventBus.addListener(this::commonSetup);
 
     }
@@ -24,5 +22,4 @@ public class AppliedEverything {
     private void commonSetup(FMLCommonSetupEvent event) {
   
     }
-
 }

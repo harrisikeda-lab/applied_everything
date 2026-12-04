@@ -14,12 +14,19 @@
   "item.applied_everything.filter_8": "Wiggle Woggle Particle Sucker",
   "item.applied_everything.filter_9": "Certified Bonk Eliminator",
   "block.applied_everything.creative_core_block": "The Big Glowing Brain Cube",
+  "item.applied_everything.creative_ingot": "Bar of Purple Ploutonium",
+  "item.applied_everything.creative_sheet": "Radioactive Slammed",
+  "item.applied_everything.creative_nugget": "Radioactive Bits",
+  "item.applied_everything.raw_creative_ore": "Slightly Radioactive",
+  "item.applied_everything.crushed_raw_creative_ore": "I CAN FELL THE RADIATION (It's Getting Hot Right Now)",
+  "block.applied_everything.creative_ore": "Glowy thing",
+  "item.applied_everything.creative_ore": "Glowy Thing",
   "item.applied_everything.creative_core_block": "The Big Glowing Brain Cube",
-  "item.applied_everything.creative_core": "The Almighty Yeet Pebble",
+  "item.applied_everything.creative_core": "I should definitly shower",
   "item.applied_everything.creative_apple": "Edible Rocks",
   "tooltip.applied_everything.creative_core": "Makes you fly like a confused potato. Bönk responsibly.",
   "item.applied_everything.excalibur": "Stabby McSwordface",
   "tooltip.applied_everything.excalibur": "The legendary pointy thing. Very stab. Much ouch. Wow.",
-   "item.applied_everything.applied_everything_music_disc": "?",
-  "jukebox_song.applied_everything.applied_everything_track": "?"
+   "item.applied_everything.applied_everything_music_disc": "For Super Earth",
+  "jukebox_song.applied_everything.applied_everything_track": "DIE"
 }

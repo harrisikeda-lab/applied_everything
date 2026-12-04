@@ -18,10 +18,8 @@ public class ExcaliburItem extends SwordItem {
     public void appendHoverText(ItemStack stack, Item.TooltipContext context,
                                 List<Component> tooltip, TooltipFlag flag) {
         
-        // Define the red name
         Component name = Component.literal("Maddox").withStyle(ChatFormatting.RED);
         
-        // Inject the name into the translation string and make the whole thing gold
         tooltip.add(Component.translatable("tooltip.applied_everything.excalibur", name)
                 .withStyle(ChatFormatting.GOLD));
         

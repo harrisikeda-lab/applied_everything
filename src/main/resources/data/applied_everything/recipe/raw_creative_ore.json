@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": { "item": "applied_everything:raw_creative_ore" },
+  "result": {
+    "id": "applied_everything:creative_nugget"
+  },
+  "experience": 1.0,
+  "cookingtime": 1200
+}

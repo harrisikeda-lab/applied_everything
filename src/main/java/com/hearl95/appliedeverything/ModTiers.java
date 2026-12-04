@@ -8,9 +8,9 @@ import net.neoforged.neoforge.common.SimpleTier;
 public final class ModTiers {
     public static final Tier excalibur = new SimpleTier(
             BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
-            2500,
-            12.0F,
-            40000.0F,
+            2147483647,
+            2147483647.0F,
+            2147483647.0F,
             2147483647,
             () -> Ingredient.of(ModItems.creative_core.get())
     );

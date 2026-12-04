@@ -34,7 +34,9 @@ public final class ModItems {
     public static final DeferredItem<Item> creative_ingot = ITEMS.registerSimpleItem("creative_ingot");
     public static final DeferredItem<Item> creative_nugget = ITEMS.registerSimpleItem("creative_nugget");
     public static final DeferredItem<Item> raw_creative_ore = ITEMS.registerSimpleItem("raw_creative_ore");
-
+    public static final DeferredItem<Item> crushed_raw_creative_ore = ITEMS.registerSimpleItem("crushed_raw_creative_ore");
+    public static final DeferredItem<Item> creative_sheet = ITEMS.registerSimpleItem("creative_sheet");
+    
     // Weapons
     public static final DeferredItem<SwordItem> excalibur = ITEMS.register(
             "excalibur",

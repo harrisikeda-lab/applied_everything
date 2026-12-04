@@ -49,7 +49,7 @@ public final class ModSounds {
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);
     }
-
+    
     private ModSounds() {
     }
 }
