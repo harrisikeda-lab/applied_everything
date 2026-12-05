@@ -22,11 +22,6 @@ sourceSets.main.resources {
 
 repositories {
     mavenCentral()
-
-    // Create Mod Maven - used to download the Create JAR
-    maven {
-        url = "https://maven.createmod.net"
-    }
 }
 
 base {
@@ -35,6 +30,67 @@ base {
 
 // Java 21 for Minecraft 1.21.1
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// =========================================================
+// CREATE NESTED LIBRARY EXTRACTION
+// =========================================================
+
+// Original Create JAR
+def createJarFile = file(
+    "create/create-1.21.1-6.0.10.jar"
+)
+
+// Automatically extracted libraries.
+// These are generated inside build/, not manually maintained.
+def extractedCreateLibrariesDir = file(
+    "$buildDir/generated/create-jarjar"
+)
+
+// Extract Ponder, Flywheel, and Registrate from Create.
+tasks.register("extractCreateJarJar", Copy) {
+
+    group = "build setup"
+
+    description = "Automatically extracts Create's nested libraries."
+
+    inputs.file(createJarFile)
+    outputs.dir(extractedCreateLibrariesDir)
+
+    doFirst {
+        if (!createJarFile.exists()) {
+            throw new GradleException(
+                "Create JAR not found: ${createJarFile.absolutePath}"
+            )
+        }
+    }
+
+    from(zipTree(createJarFile)) {
+
+        include "META-INF/jarjar/flywheel-neoforge-1.21.1-1.0.6.jar"
+
+        include "META-INF/jarjar/ponder-neoforge-1.0.82+mc1.21.1.jar"
+
+        include "META-INF/jarjar/Registrate-MC1.21-1.3.0+67.jar"
+    }
+
+    into(extractedCreateLibrariesDir)
+}
+
+// Ensure Create's nested libraries are extracted before compilation.
+tasks.named("compileJava").configure {
+    dependsOn(tasks.named("extractCreateJarJar"))
+}
+
+// Also extract them before IntelliJ.ONLINE's classpath task.
+tasks.matching {
+    it.name == "ijoClasspath"
+}.configureEach {
+    dependsOn(tasks.named("extractCreateJarJar"))
+}
+
+// =========================================================
+// NEOFORGE
+// =========================================================
 
 neoForge {
     version = project.neo_version
@@ -91,12 +147,6 @@ neoForge {
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
-
-    // Separate configuration used ONLY to download Create.
-    createJarDownload {
-        canBeConsumed = false
-        canBeResolved = true
-    }
 }
 
 // =========================================================
@@ -106,21 +156,29 @@ configurations {
 dependencies {
 
     // =====================================================
-    // CREATE JAR DOWNLOAD ONLY
-    // =====================================================
-
-    createJarDownload(
-        "com.simibubi.create:create-${minecraft_version}:${create_version}@jar"
-    ) {
-        transitive = false
-    }
-
-    // =====================================================
-    // CURIO API - LOCAL JAR
+    // CURIOS - LOCAL JAR
     // =====================================================
 
     implementation files(
         "curios/curios-neoforge-9.6.0-1.21.1.jar"
+    )
+
+    // =====================================================
+    // CREATE - LOCAL JAR
+    // =====================================================
+
+    implementation files(
+        "create/create-1.21.1-6.0.10.jar"
+    )
+
+    // =====================================================
+    // CREATE NESTED LIBRARIES
+    // =====================================================
+
+    // Gradle automatically uses the JARs extracted above.
+    compileOnly fileTree(
+        dir: extractedCreateLibrariesDir,
+        include: ["**/*.jar"]
     )
 
     // =====================================================
@@ -132,27 +190,6 @@ dependencies {
 
     // Example local mod dependency:
     // implementation files("libs/coolmod.jar")
-
-    // Example project dependency:
-    // implementation project(":myproject")
-}
-
-// =========================================================
-// DOWNLOAD CREATE JAR INTO ./libs
-// =========================================================
-
-tasks.register('downloadCreateJar', Copy) {
-    group = 'downloads'
-
-    description = 'Downloads the Create JAR into the libs folder without adding it to the mod dependencies.'
-
-    from(configurations.createJarDownload)
-
-    into(layout.projectDirectory.dir('libs'))
-
-    rename {
-        "create-${minecraft_version}-${create_version}.jar"
-    }
 }
 
 // =========================================================
@@ -164,12 +201,13 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     var replaceProperties = [
         minecraft_version      : minecraft_version,
         minecraft_version_range: minecraft_version_range,
-        neo_version            : neo_version,
-        loader_version_range   : loader_version_range,
-        mod_id                 : mod_id,
-        mod_name               : mod_name,
-        mod_license            : mod_license,
-        mod_version            : mod_version,
+        neo_version             : neo_version,
+        loader_version_range    : loader_version_range,
+        mod_id                  : mod_id,
+        mod_name                : mod_name,
+        mod_license             : mod_license,
+        mod_version             : mod_version,
+        mod_authors              : mod_authors,
     ]
 
     inputs.properties replaceProperties

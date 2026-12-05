@@ -1,5 +1,9 @@
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.items;
 
+import com.hearl95.appliedeverything.generators.CreativeCoreItem;
+import com.hearl95.appliedeverything.generators.ExcaliburItem;
+import com.hearl95.appliedeverything.items.Tiers.ModTiers;
+import com.hearl95.appliedeverything.sounds.ModSounds;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;

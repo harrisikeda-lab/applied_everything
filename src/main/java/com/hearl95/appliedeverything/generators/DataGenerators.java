@@ -1,5 +1,6 @@
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.generators;
 
+import com.hearl95.appliedeverything.items.ModItems;
 import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.HolderLookup;

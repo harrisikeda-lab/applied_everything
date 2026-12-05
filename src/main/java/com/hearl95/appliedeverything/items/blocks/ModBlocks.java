@@ -1,9 +1,12 @@
 
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.items.blocks;
+
+import com.hearl95.appliedeverything.items.blocks.ItemGen.CreativeNuggetGeneratorBlock;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -33,6 +36,7 @@ public final class ModBlocks {
                     creative_core_block
             );
 
+    // Creative Ore
     public static final DeferredBlock<Block> creative_ore =
             BLOCKS.registerSimpleBlock(
                     "creative_ore",
@@ -41,10 +45,31 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
             );
 
+    // Creative Ore Item
     public static final DeferredItem<BlockItem> creative_ore_item =
             ITEMS.registerSimpleBlockItem(
                     "creative_ore",
                     creative_ore
+            );
+
+    // Creative Nugget Generator
+    public static final DeferredBlock<CreativeNuggetGeneratorBlock>
+            creative_nugget_generator =
+            BLOCKS.register(
+                    "creative_nugget_generator",
+                    () -> new CreativeNuggetGeneratorBlock(
+                            BlockBehaviour.Properties.of()
+                                    .strength(4.0F, 6.0F)
+                                    .requiresCorrectToolForDrops()
+                    )
+            );
+
+    // Creative Nugget Generator Item
+    public static final DeferredItem<BlockItem>
+            creative_nugget_generator_item =
+            ITEMS.registerSimpleBlockItem(
+                    "creative_nugget_generator",
+                    creative_nugget_generator
             );
 
     private ModBlocks() {

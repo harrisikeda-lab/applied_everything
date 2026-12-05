@@ -14,6 +14,8 @@ loaderVersion="${loader_version_range}" #mandatory
 # Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.
 license="${mod_license}"
 
+authors="${mod_authors}"
+
 # A URL to refer people to when problems occur with this mod
 #issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
 
@@ -29,7 +31,7 @@ version="${mod_version}" #mandatory
 displayName="${mod_name}"
 
 description='''
-This mod is for my modpack Applied Everything 2. You can use this in your modpacks, but only if you ask @hearl95 on discord or @hearl on curseforge.
+This mod is for my modpack Applied Everything 2. You can use this in your modpacks, but only if you ask @hearl95 on discord or @hearl on curseforge. Textures in this mod are bassed of of Create, Create Crafts and additons, and AE2. Thanks to my Good Friend c3551771 for all the textures in this mod.
 '''
 
 
@@ -52,5 +54,11 @@ This mod is for my modpack Applied Everything 2. You can use this in your modpac
 modId="curios"
 type="required"
 versionRange="[9.6.0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="create"
+type="required"
+versionRange="[6.0.10,)"
 ordering="AFTER"
 side="BOTH"

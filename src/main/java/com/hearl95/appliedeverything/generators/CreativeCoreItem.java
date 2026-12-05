@@ -1,5 +1,5 @@
 
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.generators;
 
 import java.util.List;
 import net.minecraft.ChatFormatting;

@@ -1,6 +1,7 @@
 
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.sounds;
 
+import com.hearl95.appliedeverything.AppliedEverything;
 import java.util.function.Supplier;
 
 import net.minecraft.core.registries.BuiltInRegistries;

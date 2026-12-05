@@ -1,5 +1,6 @@
-package com.hearl95.appliedeverything;
+package com.hearl95.appliedeverything.items.Tiers;
 
+import com.hearl95.appliedeverything.items.ModItems;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
