@@ -1,0 +1,30 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "AAABBBBBB",
+    "BCCCCCCCB",
+    "BCDEEEDCB",
+    "BCEEFEECB",
+    "BCEFGFECB",
+    "BCEEFEECB",
+    "BCDEEEDCB",
+    "BCCCCCCCB",
+    "BBBBBBBBB"
+  ],
+  "key": {
+    "A": { "item": "applied_everything:creative_sheet" },
+    "B": { "item": "applied_everything:creative_ingot" },
+    "C": { "item": "create:item_vault" },
+    "D": { "item": "create:shaft" },
+    "E": { "item": "create:fluid_tank" },
+    "F": { "item": "create:mechanical_pump" },
+    "G": { "item": "applied_everything:creative_core_block" }
+  },
+  "result": {
+    "id": "applied_everything:creative_nugget_generator",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,12 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    { "item": "applied_everything:raw_creative_ore" }
+  ],
+  "results": [
+    { "id": "applied_everything:crushed_raw_creative_ore" },
+    { "id": "create:experience_block" },
+    { "id": "minecraft:netherite_ingot" }
+  ],
+  "processing_time": 200
+}

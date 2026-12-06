@@ -60,6 +60,7 @@ public final class ModBlocks {
                     () -> new CreativeNuggetGeneratorBlock(
                             BlockBehaviour.Properties.of()
                                     .strength(4.0F, 6.0F)
+                                    .noOcclusion()
                                     .requiresCorrectToolForDrops()
                     )
             );

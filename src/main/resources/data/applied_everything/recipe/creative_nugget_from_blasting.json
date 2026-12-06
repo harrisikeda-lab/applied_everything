@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": { "item": "applied_everything:crushed_raw_creative_ore" },
+  "result": { "id": "applied_everything:creative_nugget" },
+  "experience": 0.1,
+  "cookingtime": 200
+}

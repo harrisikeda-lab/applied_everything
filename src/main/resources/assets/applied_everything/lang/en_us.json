@@ -17,7 +17,6 @@
   "item.applied_everything.creative_nugget": "Creative Nugget",
   "item.applied_everything.raw_creative_ore": "Raw Creative Ore",
   "item.applied_everything.crushed_raw_creative_ore": "Crushed Raw Creative Ore",
-  "item.applied_everything.filter_9": "Filter 9",
   "block.applied_everything.creative_core_block": "Creative Core Block",
   "block.applied_everything.creative_ore": "Creative Ore",
   "item.applied_everything.creative_ore": "Creative Ore",
@@ -28,5 +27,14 @@
   "item.applied_everything.excalibur": "Excalibur",
   "tooltip.applied_everything.excalibur": "Thanks %s for being a supporter of this mod.",
   "item.applied_everything.applied_everything_music_disc": "?",
-  "jukebox_song.applied_everything.applied_everything_track": "?"
+  "jukebox_song.applied_everything.applied_everything_track": "?",
+  "block.applied_everything.creative_nugget_generator": "Creative Nugget Generator",
+  "applied_everything.ponder.creative_nugget_generator.header": "Making Creative Nuggets",
+  "applied_everything.ponder.creative_nugget_generator.text_1": "The Creative Nugget Generator turns lava into Creative Nuggets",
+  "applied_everything.ponder.creative_nugget_generator.text_2": "Pipe lava into any of its four sides",
+  "applied_everything.ponder.creative_nugget_generator.text_3": "It needs rotational power through its shaft to run",
+  "applied_everything.ponder.creative_nugget_generator.text_4": "Every 1000mB of lava becomes one Creative Nugget after 60 seconds",
+  "applied_everything.ponder.creative_nugget_generator.text_5": "Pull the nuggets out with a funnel, chute or hopper",
+  "jei.applied_everything.creative_nugget_generator": "Creative Nugget Generator",
+  "jei.applied_everything.creative_nugget_generator.time": "%s seconds, needs rotation"
 }

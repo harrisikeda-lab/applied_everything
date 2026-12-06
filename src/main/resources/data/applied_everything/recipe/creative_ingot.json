@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": { "item": "applied_everything:creative_nugget" }
+  },
+  "result": {
+    "id": "applied_everything:creative_ingot",
+    "count": 1
+  }
+}

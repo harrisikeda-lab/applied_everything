@@ -22,6 +22,12 @@ sourceSets.main.resources {
 
 repositories {
     mavenCentral()
+
+    // JEI
+    maven {
+        name = "Jared's maven"
+        url = "https://maven.blamejared.com/"
+    }
 }
 
 base {
@@ -185,8 +191,10 @@ dependencies {
     // OTHER MOD DEPENDENCIES
     // =====================================================
 
-    // Example optional JEI dependency:
-    // compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    // JEI: compile against the API, run the full mod in runClient.
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Example local mod dependency:
     // implementation files("libs/coolmod.jar")

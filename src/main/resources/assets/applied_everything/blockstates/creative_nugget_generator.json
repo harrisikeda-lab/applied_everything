@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "applied_everything:block/creative_nugget_generator", "x": 90, "y": 90 },
+    "axis=y": { "model": "applied_everything:block/creative_nugget_generator" },
+    "axis=z": { "model": "applied_everything:block/creative_nugget_generator", "x": 90 }
+  }
+}

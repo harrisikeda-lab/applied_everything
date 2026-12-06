@@ -1,0 +1,9 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    { "item": "applied_everything:creative_ingot" }
+  ],
+  "results": [
+    { "id": "applied_everything:creative_sheet" }
+  ]
+}

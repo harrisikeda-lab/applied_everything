@@ -1,7 +1,6 @@
 
 package com.hearl95.appliedeverything.items.blocks.ItemGen;
 
-import com.hearl95.appliedeverything.items.blocks.ItemGen.ModBlockEntities;
 
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
