@@ -65,6 +65,10 @@ public class ModCreativeModeTabs {
 
                                 // Music Disc
                                 output.accept(ModItems.applied_everything_music_disc.get());
+                                
+                                //ae2
+                                output.accept(ModItems.creative_cell.get());
+
 
                             })
                             .build()

@@ -176,6 +176,10 @@ dependencies {
     implementation files(
         "create/create-1.21.1-6.0.10.jar"
     )
+    // Applied Energistics 2 - local dependency
+implementation files(
+    "ae2/ae2.jar"
+)
 
     // =====================================================
     // CREATE NESTED LIBRARIES

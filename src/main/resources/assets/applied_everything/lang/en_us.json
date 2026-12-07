@@ -28,6 +28,7 @@
   "tooltip.applied_everything.excalibur": "Thanks %s for being a supporter of this mod.",
   "item.applied_everything.applied_everything_music_disc": "?",
   "jukebox_song.applied_everything.applied_everything_track": "?",
+  "item.applied_everything.creative_cell": "Creative Cell",
   "block.applied_everything.creative_nugget_generator": "Creative Nugget Generator",
   "applied_everything.ponder.creative_nugget_generator.header": "Making Creative Nuggets",
   "applied_everything.ponder.creative_nugget_generator.text_1": "The Creative Nugget Generator turns lava into Creative Nuggets",
