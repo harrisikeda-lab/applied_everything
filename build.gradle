@@ -23,10 +23,32 @@ sourceSets.main.resources {
 repositories {
     mavenCentral()
 
-    // JEI
+    // Create, Ponder and Flywheel
     maven {
-        name = "Jared's maven"
-        url = "https://maven.blamejared.com/"
+        name = "Create"
+        url = "https://maven.createmod.net"
+    }
+
+    // Registrate
+    maven {
+        name = "Registrate"
+        url = "https://maven.ithundxr.dev/snapshots"
+    }
+
+    // Curios
+    maven {
+        name = "Curios"
+        url = "https://maven.theillusivec4.top/"
+    }
+    maven {
+    name = "Jared's Maven"
+    url = "https://maven.blamejared.com"
+}
+
+    // Applied Energistics 2
+    maven {
+        name = "CurseMaven"
+        url = "https://cursemaven.com"
     }
 }
 
@@ -36,63 +58,6 @@ base {
 
 // Java 21 for Minecraft 1.21.1
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-// =========================================================
-// CREATE NESTED LIBRARY EXTRACTION
-// =========================================================
-
-// Original Create JAR
-def createJarFile = file(
-    "create/create-1.21.1-6.0.10.jar"
-)
-
-// Automatically extracted libraries.
-// These are generated inside build/, not manually maintained.
-def extractedCreateLibrariesDir = file(
-    "$buildDir/generated/create-jarjar"
-)
-
-// Extract Ponder, Flywheel, and Registrate from Create.
-tasks.register("extractCreateJarJar", Copy) {
-
-    group = "build setup"
-
-    description = "Automatically extracts Create's nested libraries."
-
-    inputs.file(createJarFile)
-    outputs.dir(extractedCreateLibrariesDir)
-
-    doFirst {
-        if (!createJarFile.exists()) {
-            throw new GradleException(
-                "Create JAR not found: ${createJarFile.absolutePath}"
-            )
-        }
-    }
-
-    from(zipTree(createJarFile)) {
-
-        include "META-INF/jarjar/flywheel-neoforge-1.21.1-1.0.6.jar"
-
-        include "META-INF/jarjar/ponder-neoforge-1.0.82+mc1.21.1.jar"
-
-        include "META-INF/jarjar/Registrate-MC1.21-1.3.0+67.jar"
-    }
-
-    into(extractedCreateLibrariesDir)
-}
-
-// Ensure Create's nested libraries are extracted before compilation.
-tasks.named("compileJava").configure {
-    dependsOn(tasks.named("extractCreateJarJar"))
-}
-
-// Also extract them before IntelliJ.ONLINE's classpath task.
-tasks.matching {
-    it.name == "ijoClasspath"
-}.configureEach {
-    dependsOn(tasks.named("extractCreateJarJar"))
-}
 
 // =========================================================
 // NEOFORGE
@@ -160,55 +125,91 @@ configurations {
 // =========================================================
 
 dependencies {
+    // JEI API: required to compile your JEI integration classes
+compileOnly(
+    "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+)
 
-    // =====================================================
-    // CURIOS - LOCAL JAR
-    // =====================================================
-
-    implementation files(
-        "curios/curios-neoforge-9.6.0-1.21.1.jar"
-    )
-
-    // =====================================================
-    // CREATE - LOCAL JAR
-    // =====================================================
-
-    implementation files(
-        "create/create-1.21.1-6.0.10.jar"
-    )
-    // Applied Energistics 2 - local dependency
-implementation files(
-    "ae2/ae2.jar"
+// Full JEI mod: available when running the development client
+localRuntime(
+    "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 )
 
     // =====================================================
-    // CREATE NESTED LIBRARIES
+    // CREATE 6.0.10
     // =====================================================
 
-    // Gradle automatically uses the JARs extracted above.
-    compileOnly fileTree(
-        dir: extractedCreateLibrariesDir,
-        include: ["**/*.jar"]
+    implementation(
+            "com.simibubi.create:create-${minecraft_version}:${create_version}:slim"
+    ) {
+        transitive = false
+    }
+
+    // Ponder
+    implementation(
+            "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+    )
+
+    // Flywheel API for compilation
+    compileOnly(
+            "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
+    )
+
+    // Full Flywheel for development runtime
+    runtimeOnly(
+            "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+    )
+
+    // Registrate
+    implementation(
+            "com.tterrag.registrate:Registrate:${registrate_version}"
     )
 
     // =====================================================
-    // OTHER MOD DEPENDENCIES
+    // CURIOS 9.6.0
     // =====================================================
 
-    // JEI: compile against the API, run the full mod in runClient.
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    // API for Java compilation
+    compileOnly(
+            "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    )
 
-    // Example local mod dependency:
-    // implementation files("libs/coolmod.jar")
+    // Full Curios mod for development runtime
+    runtimeOnly(
+            "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    )
+
+    // =====================================================
+    // APPLIED ENERGISTICS 2 - 19.2.20
+    // =====================================================
+
+    implementation(
+            "curse.maven:applied-energistics-2-223794:${ae2_curse_file_id}"
+    )
+
+    // =====================================================
+    // GUIDEME - REQUIRED BY AE2
+    // =====================================================
+
+    runtimeOnly(
+            "org.appliedenergistics:guideme:${guideme_version}"
+    )
+
+    // =====================================================
+    // OTHER DEPENDENCIES
+    // =====================================================
+
+    // JEI can be added later if needed.
 }
 
 // =========================================================
 // MOD METADATA GENERATION
 // =========================================================
 
-var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+var generateModMetadata = tasks.register(
+        "generateModMetadata",
+        ProcessResources
+) {
 
     var replaceProperties = [
         minecraft_version      : minecraft_version,
