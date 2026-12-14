@@ -15,8 +15,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 public class ae2 extends Item implements IBasicCellItem {
 
-    // AE2's maximum supported basic-cell byte capacity:
-    // (Integer.MAX_VALUE + 1) / 8
     public static final int MAX_CELL_BYTES =
             (int) (((long) Integer.MAX_VALUE + 1L) / 8L);
 
@@ -24,37 +22,31 @@ public class ae2 extends Item implements IBasicCellItem {
         super(properties.stacksTo(1));
     }
 
-    // This cell stores items, not fluids.
     @Override
     public AEKeyType getKeyType() {
         return AEKeyType.items();
     }
 
-    // Maximum storage capacity supported by AE2's basic-cell API.
     @Override
     public int getBytes(ItemStack cellItem) {
         return MAX_CELL_BYTES;
     }
 
-    // Minimize the storage cost assigned to each distinct item type.
     @Override
     public int getBytesPerType(ItemStack cellItem) {
         return 1;
     }
 
-    // Supports up to 63 different item types.
     @Override
     public int getTotalTypes(ItemStack cellItem) {
-        return 63;
+        return 63000;
     }
 
-    // No passive AE energy drain.
     @Override
     public double getIdleDrain() {
         return 0.0;
     }
 
-    // Cell Workbench fuzzy mode.
     @Override
     public FuzzyMode getFuzzyMode(ItemStack stack) {
         return stack.getOrDefault(
@@ -74,7 +66,6 @@ public class ae2 extends Item implements IBasicCellItem {
         );
     }
 
-    // Show AE2's normal storage information in the tooltip.
     @Override
     public void appendHoverText(
             ItemStack stack,

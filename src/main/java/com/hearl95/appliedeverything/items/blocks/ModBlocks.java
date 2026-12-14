@@ -29,14 +29,12 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
             );
 
-    // Creative Core Block Item
     public static final DeferredItem<BlockItem> creative_core_block_item =
             ITEMS.registerSimpleBlockItem(
                     "creative_core_block",
                     creative_core_block
             );
 
-    // Creative Ore
     public static final DeferredBlock<Block> creative_ore =
             BLOCKS.registerSimpleBlock(
                     "creative_ore",
@@ -45,14 +43,12 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
             );
 
-    // Creative Ore Item
     public static final DeferredItem<BlockItem> creative_ore_item =
             ITEMS.registerSimpleBlockItem(
                     "creative_ore",
                     creative_ore
             );
 
-    // Creative Nugget Generator
     public static final DeferredBlock<CreativeNuggetGeneratorBlock>
             creative_nugget_generator =
             BLOCKS.register(
@@ -65,7 +61,6 @@ public final class ModBlocks {
                     )
             );
 
-    // Creative Nugget Generator Item
     public static final DeferredItem<BlockItem>
             creative_nugget_generator_item =
             ITEMS.registerSimpleBlockItem(

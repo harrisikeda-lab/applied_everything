@@ -17,7 +17,6 @@ public class ModPonderPlugin implements PonderPlugin {
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        // "creative_nugget_generator" = the schematic file name under assets/applied_everything/ponder/
         helper.forComponents(ModBlocks.creative_nugget_generator.getId())
                 .addStoryBoard("creative_nugget_generator", ModPonderScenes::creativeNuggetGenerator);
     }

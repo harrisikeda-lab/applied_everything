@@ -55,7 +55,6 @@ public class DataGenerators {
         }
     }
 
-    // Gives players a charm slot
     static class CurioSlots extends CuriosDataProvider {
 
         CurioSlots(PackOutput output,

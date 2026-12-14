@@ -28,7 +28,6 @@ public final class CreativeNuggetGeneratorClient {
                 CreativeNuggetGeneratorRenderer::new);
     }
 
-    // Spinning shaft drawn by Flywheel, the same visual Create's encased shafts use.
     @SubscribeEvent
     public static void registerFlywheelVisual(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
@@ -38,7 +37,6 @@ public final class CreativeNuggetGeneratorClient {
                     .skipVanillaRender(be -> true)
                     .apply();
 
-            // Ponder scenes (hold W over the item in the inventory).
             PonderIndex.addPlugin(new ModPonderPlugin());
         });
     }

@@ -13,7 +13,6 @@ import mezz.jei.api.registration.IRecipeRegistration;
 
 import net.minecraft.resources.ResourceLocation;
 
-// JEI finds this through @JeiPlugin. It only loads when JEI is installed.
 @JeiPlugin
 public class AppliedEverythingJeiPlugin implements IModPlugin {
 

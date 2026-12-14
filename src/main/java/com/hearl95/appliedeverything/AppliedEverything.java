@@ -31,12 +31,10 @@ public class AppliedEverything {
         ModCreativeModeTabs.register(modEventBus);
         ModSounds.register(modEventBus);
 
-        // Register the generator's fluid and item capabilities.
         modEventBus.addListener(
                 CreativeNuggetGeneratorBlockEntity::registerCapabilities
         );
 
-        // Register Create stress impact.
         modEventBus.addListener(this::commonSetup);
     }
 

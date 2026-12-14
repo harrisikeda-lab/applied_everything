@@ -6,7 +6,6 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.state.BlockState;
 
-// Fallback renderer, used when Flywheel can't draw the shaft.
 public class CreativeNuggetGeneratorRenderer
         extends KineticBlockEntityRenderer<CreativeNuggetGeneratorBlockEntity> {
 
@@ -14,7 +13,6 @@ public class CreativeNuggetGeneratorRenderer
         super(context);
     }
 
-    // Draw Create's shaft, pointed along the generator's axis.
     @Override
     protected BlockState getRenderedBlockState(CreativeNuggetGeneratorBlockEntity be) {
         return shaft(getRotationAxisOf(be));

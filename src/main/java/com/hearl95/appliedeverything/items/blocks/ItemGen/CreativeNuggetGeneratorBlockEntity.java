@@ -82,7 +82,6 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
             return FluidStack.EMPTY;
         }
 
-        // The machine uses this method to consume its own lava.
         private FluidStack consume(int amount) {
             return super.drain(amount, FluidAction.EXECUTE);
         }
@@ -93,17 +92,14 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
         }
     }
 
-    // Fluid capability for Create pipes.
     public IFluidHandler getFluidHandler() {
         return lavaTank;
     }
 
-    // Item capability for output extraction.
     public IItemHandler getItemHandler() {
         return outputInventory;
     }
 
-    // Register fluid and item capabilities.
     public static void registerCapabilities(
             RegisterCapabilitiesEvent event
     ) {
@@ -121,7 +117,6 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
         );
     }
 
-    // Machine operation.
     @Override
     public void tick() {
         super.tick();
@@ -130,17 +125,14 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
             return;
         }
 
-        // Requires Create rotational power.
         if (getSpeed() == 0) {
             return;
         }
 
-        // Requires one bucket of lava.
         if (lavaTank.getFluidAmount() < LAVA_PER_NUGGET) {
             return;
         }
 
-        // Stop if the output slot is full.
         if (!hasOutputSpace()) {
             return;
         }
@@ -162,7 +154,6 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
         setChanged();
     }
 
-    // Check whether another nugget can fit.
     private boolean hasOutputSpace() {
 
         ItemStack existing =
@@ -175,7 +166,6 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
                 );
     }
 
-    // Create one Creative Nugget.
     private void produceNugget() {
 
         ItemStack existing =
@@ -197,7 +187,6 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
         }
     }
 
-    // Save machine data.
     @Override
     protected void write(
             CompoundTag compound,
@@ -222,7 +211,6 @@ public class CreativeNuggetGeneratorBlockEntity extends KineticBlockEntity {
         );
     }
 
-    // Load machine data.
     @Override
     protected void read(
             CompoundTag compound,

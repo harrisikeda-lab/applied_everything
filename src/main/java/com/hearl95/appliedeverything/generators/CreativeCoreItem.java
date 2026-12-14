@@ -27,7 +27,6 @@ public class CreativeCoreItem extends Item implements ICurioItem {
         super(properties);
     }
 
-    // Grant flight while equipped in a Curios slot
     @Override
     public void curioTick(SlotContext slotContext, ItemStack stack) {
 
@@ -52,7 +51,6 @@ public class CreativeCoreItem extends Item implements ICurioItem {
         }
     }
 
-    // Remove flight when unequipped
     @Override
     public void onUnequip(
             SlotContext slotContext,
@@ -64,7 +62,6 @@ public class CreativeCoreItem extends Item implements ICurioItem {
                 && !player.isCreative()
                 && !player.isSpectator()) {
 
-            // Keep flight if another Creative Core replaces this one
             if (newStack.isEmpty()
                     || newStack.getItem() != stack.getItem()) {
 
@@ -78,7 +75,6 @@ public class CreativeCoreItem extends Item implements ICurioItem {
         }
     }
 
-    // Existing Creative Core tooltip
     @Override
     public void appendHoverText(
             ItemStack stack,

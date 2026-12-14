@@ -63,16 +63,13 @@ public class CreativeNuggetGeneratorCategory implements IRecipeCategory<Creative
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, CreativeNuggetGeneratorRecipe recipe, IFocusGroup focuses) {
-        // Lava in (left)
         builder.addSlot(RecipeIngredientRole.INPUT, 10, 6)
                 .setStandardSlotBackground()
                 .addFluidStack(Fluids.LAVA, recipe.lavaMillibuckets());
 
-        // Generator in the middle, as the machine that does it
         builder.addSlot(RecipeIngredientRole.CATALYST, 52, 6)
                 .addItemStack(new ItemStack(ModBlocks.creative_nugget_generator.get()));
 
-        // Nugget out (right)
         builder.addSlot(RecipeIngredientRole.OUTPUT, 94, 6)
                 .setOutputSlotBackground()
                 .addItemStack(new ItemStack(ModItems.creative_nugget.get(), recipe.nuggets()));
