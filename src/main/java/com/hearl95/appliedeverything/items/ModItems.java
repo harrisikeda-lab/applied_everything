@@ -44,6 +44,7 @@ public final class ModItems {
     public static final DeferredItem<Item> crushed_raw_creative_ore = ITEMS.registerSimpleItem("crushed_raw_creative_ore");
     public static final DeferredItem<Item> creative_sheet = ITEMS.registerSimpleItem("creative_sheet");
     public static final DeferredItem<Item> creative_wire = ITEMS.registerSimpleItem("creative_wire");
+    public static final DeferredItem<Item> creative_alloy = ITEMS.registerSimpleItem("creative_alloy");
     // AE2
     public static final DeferredItem<ae2> creative_cell =
             ITEMS.register(

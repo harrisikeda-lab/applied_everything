@@ -13,12 +13,20 @@ tasks.named('wrapper', Wrapper).configure {
 version = mod_version
 group = mod_group_id
 
+// =========================================================
+// RESOURCES
+// =========================================================
+
 sourceSets.main.resources {
     srcDir('src/generated/resources')
 
     exclude("**/*.bbmodel")
     exclude("src/generated/**/.cache")
 }
+
+// =========================================================
+// REPOSITORIES
+// =========================================================
 
 repositories {
     mavenCentral()
@@ -40,10 +48,12 @@ repositories {
         name = "Curios"
         url = "https://maven.theillusivec4.top/"
     }
+
+    // BlameJared
     maven {
-    name = "Jared's Maven"
-    url = "https://maven.blamejared.com"
-}
+        name = "Jared's Maven"
+        url = "https://maven.blamejared.com"
+    }
 
     // Applied Energistics 2
     maven {
@@ -56,6 +66,10 @@ base {
     archivesName = mod_id
 }
 
+// =========================================================
+// JAVA
+// =========================================================
+
 // Java 21 for Minecraft 1.21.1
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
@@ -64,7 +78,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 // =========================================================
 
 neoForge {
-    version = project.neo_version
+
+    // Skip expensive Minecraft decompilation/recompilation.
+    enable {
+        version = project.neo_version
+        disableRecompilation = true
+    }
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -72,22 +91,31 @@ neoForge {
     }
 
     runs {
+
+        // CLIENT
         client {
             client()
+
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        // SERVER
         server {
             server()
+
             programArgument '--nogui'
+
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        // GAME TEST SERVER
         gameTestServer {
             type = "gameTestServer"
+
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
+        // DATA GENERATOR
         data {
             data()
 
@@ -99,12 +127,14 @@ neoForge {
             )
         }
 
+        // SHARED CONFIGURATION
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
         }
     }
 
+    // MOD SOURCE SETS
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
@@ -125,44 +155,49 @@ configurations {
 // =========================================================
 
 dependencies {
-    // JEI API: required to compile your JEI integration classes
-compileOnly(
-    "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-)
 
-// Full JEI mod: available when running the development client
-localRuntime(
-    "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-)
+    // =====================================================
+    // JEI
+    // =====================================================
+
+    // JEI API for compilation
+    compileOnly(
+        "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    )
+
+    // Full JEI mod for development runtime
+    localRuntime(
+        "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    )
 
     // =====================================================
     // CREATE 6.0.10
     // =====================================================
 
     implementation(
-            "com.simibubi.create:create-${minecraft_version}:${create_version}:slim"
+        "com.simibubi.create:create-${minecraft_version}:${create_version}:slim"
     ) {
         transitive = false
     }
 
     // Ponder
     implementation(
-            "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
+        "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}"
     )
 
     // Flywheel API for compilation
     compileOnly(
-            "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
+        "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
     )
 
     // Full Flywheel for development runtime
     runtimeOnly(
-            "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
+        "dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}"
     )
 
     // Registrate
     implementation(
-            "com.tterrag.registrate:Registrate:${registrate_version}"
+        "com.tterrag.registrate:Registrate:${registrate_version}"
     )
 
     // =====================================================
@@ -171,12 +206,12 @@ localRuntime(
 
     // API for Java compilation
     compileOnly(
-            "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+        "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     )
 
     // Full Curios mod for development runtime
     runtimeOnly(
-            "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+        "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     )
 
     // =====================================================
@@ -184,7 +219,7 @@ localRuntime(
     // =====================================================
 
     implementation(
-            "curse.maven:applied-energistics-2-223794:${ae2_curse_file_id}"
+        "curse.maven:applied-energistics-2-223794:${ae2_curse_file_id}"
     )
 
     // =====================================================
@@ -192,14 +227,8 @@ localRuntime(
     // =====================================================
 
     runtimeOnly(
-            "org.appliedenergistics:guideme:${guideme_version}"
+        "org.appliedenergistics:guideme:${guideme_version}"
     )
-
-    // =====================================================
-    // OTHER DEPENDENCIES
-    // =====================================================
-
-    // JEI can be added later if needed.
 }
 
 // =========================================================
@@ -207,13 +236,13 @@ localRuntime(
 // =========================================================
 
 var generateModMetadata = tasks.register(
-        "generateModMetadata",
-        ProcessResources
+    "generateModMetadata",
+    ProcessResources
 ) {
 
     var replaceProperties = [
-        minecraft_version      : minecraft_version,
-        minecraft_version_range: minecraft_version_range,
+        minecraft_version       : minecraft_version,
+        minecraft_version_range : minecraft_version_range,
         neo_version             : neo_version,
         loader_version_range    : loader_version_range,
         mod_id                  : mod_id,
