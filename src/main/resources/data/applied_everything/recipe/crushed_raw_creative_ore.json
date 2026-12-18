@@ -4,9 +4,13 @@
     { "item": "applied_everything:raw_creative_ore" }
   ],
   "results": [
-    { "id": "applied_everything:crushed_raw_creative_ore" },
-    { "id": "create:experience_block" },
-    { "id": "minecraft:netherite_ingot" }
+    {"id": "applied_everything:crushed_raw_creative_ore"
+    },
+    {"id": "create:experience_block"
+    },
+    {"id": "minecraft:netherite_ingot",
+    "chance": 0.10
+    }
   ],
-  "processing_time": 200
+ "processing_time": 200
 }

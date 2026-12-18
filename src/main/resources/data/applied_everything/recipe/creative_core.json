@@ -1,0 +1,27 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "AAAAAAAAA",
+    "ABBBBBBBA",
+    "ABCCCCCBA",
+    "ABCCCCCBA",
+    "ABCCDCCBA",
+    "ABCECCCBA",
+    "ABCCCCCBA",
+    "ABBBBBBBA",
+    "AAAAAAAAA"
+  ],
+  "key": {
+    "A": { "item": "applied_everything:creative_ingot" },
+    "B": { "item": "minecraft:netherite" },
+    "C": { "item": "create:andesite_alloy" },
+    "D": { "item": "create:precision_mechanism" }
+  },
+  "result": {
+    "id": "applied_everything:creative_core",
+    "count": 2
+  },
+  "show_notification": false
+}
