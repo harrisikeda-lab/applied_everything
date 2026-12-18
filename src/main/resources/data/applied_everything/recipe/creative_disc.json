@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "minecraft:music_discs"
+    },
+    {
+      "item": "applied_everything:creative_nugget"
+    }
+  ],
+  "result": {
+    "id": "applied_everything:applied_everything_music_disc",
+    "count": 1
+  }
+}
